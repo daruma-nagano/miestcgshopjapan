@@ -81,12 +81,13 @@
     });
     return groups;
   }
-  function renderVariant(v){
+  function renderVariant(g, v){
     return `<div class="pl-variant">
       <div class="pl-v-main">${safe(v.type || '-')}<span class="pl-v-sub">${safe(v.condition || '-')}</span></div>
       <div class="pl-v-stock">Stock<br><strong>${safe(v.stock || '-')}</strong></div>
       <div class="pl-v-price ${isNum(v.price)?'':'is-ask'}">${safe(priceText(v.price))}</div>
       ${v.comment ? `<p class="pl-comment">${safe(v.comment)}</p>` : ''}
+      ${window.NexusQuote ? window.NexusQuote.button(g, v) : ''}
     </div>`;
   }
   function render(){
@@ -99,12 +100,13 @@
         <div class="pl-img-wrap">${g.image ? `<img class="pl-img" src="${safe(g.image)}" alt="${safe(g.item)}" width="360" height="270" loading="lazy" decoding="async">` : `<span class="pl-img-placeholder">NEXUS</span>`}</div>
         <div class="pl-body">
           <div class="pl-card-top"><h3 class="pl-item">${safe(g.item)}</h3><span class="pl-category">${safe(g.category)}${releaseLabel(g.releaseDate) ? ` · ${safe(releaseLabel(g.releaseDate))}` : ''}</span></div>
-          <div class="pl-variants">${g.variants.map(renderVariant).join('')}</div>
+          <div class="pl-variants">${g.variants.map(v=>renderVariant(g, v)).join('')}</div>
         </div>
       </article>`).join('');
   }
   tabs.forEach(btn=>btn.addEventListener('click',()=>{category=btn.dataset.plCategory;tabs.forEach(b=>b.classList.toggle('is-active', b===btn));render();}));
   views.forEach(btn=>btn.addEventListener('click',()=>{view=btn.dataset.plView;views.forEach(b=>b.classList.toggle('is-active', b===btn));render();}));
   [search,sort,type].forEach(el=>el.addEventListener('input',render));
+  document.addEventListener('nexus-quote-change', render);
   render();
 })();
