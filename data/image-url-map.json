@@ -1,0 +1,11 @@
+{
+  "source": "新弾の画像（自動）",
+  "items": {
+    "One Piece\tEB-05": "./assets/price-images/eb-05.webp",
+    "One Piece\tOP-18": "./assets/price-images/op-18.webp",
+    "Pokémon\t30th Celebration": "./assets/price-images/30th-celebration.webp",
+    "Pokémon\tAura Seeker": "./assets/price-images/aura-seeker.webp",
+    "Pokémon\tCollection Moon": "./assets/price-images/collection-moon.webp",
+    "Pokémon\tSun & Moon Enhanced Expansion [SM1+]": "./assets/price-images/sun-moon-enhanced-expansion-sm1.webp"
+  }
+}
